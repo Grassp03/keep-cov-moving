@@ -69,6 +69,12 @@ section{padding:44px 0}
 .move{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px}
 .move svg{width:100%;height:120px;display:block;margin-bottom:8px;background:var(--paper);border-radius:10px}
 .move p{margin:.3em 0 0;font-size:1rem}
+.more{margin-top:16px}
+.more summary{cursor:pointer;font-weight:700;background:var(--ink);color:#fff;border-radius:12px;padding:14px 20px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"+";font-size:1.5rem;line-height:1}
+.more[open] summary::after{content:"\2212"}
+.more > p{margin:14px 0 0}
 .tip{background:#FFF4D6;border-radius:12px;padding:14px 16px;margin-top:16px}
 
 /* plan */
@@ -164,12 +170,8 @@ footer a{color:#fff}
     <p>Do them once or twice a day. A bit sore is OK. Stop if the pain gets a lot worse and stays worse.</p>
     <div class="moves">
       <div class="move">
-        <svg viewBox="0 0 220 120" role="img" aria-label="Person lying on their back with knees bent, rolling knees to one side">
-          <line x1="20" y1="98" x2="200" y2="98" stroke="#0A5A8C" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="42" cy="82" r="11" fill="#0F2A43"/>
-          <path d="M56 86 L118 88 L146 52 L172 92" fill="none" stroke="#0F2A43" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M70 86 L98 94" stroke="#0F2A43" stroke-width="7" stroke-linecap="round"/>
-          <path d="M150 34 q16 -10 30 4" fill="none" stroke="#C98A00" stroke-width="4" stroke-linecap="round"/><path d="M180 38 l1 -11 M180 38 l-11 -2" stroke="#C98A00" stroke-width="4" stroke-linecap="round"/>
+        <svg viewBox="0 0 220 120" role="img" aria-label="Person lying on their back, seen from above, with arms out and bent knees rocking from one side to the other">
+          <circle cx="38" cy="60" r="11" fill="#0F2A43"/><path d="M62 26 L62 94" stroke="#0F2A43" stroke-width="7" stroke-linecap="round"/><path d="M52 60 L122 60" stroke="#0F2A43" stroke-width="9" stroke-linecap="round"/><path d="M122 60 L156 92 L184 74" fill="none" stroke="#9CC3DE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M122 60 L156 28 L184 46" fill="none" stroke="#0F2A43" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 40 Q212 60 200 80" fill="none" stroke="#C98A00" stroke-width="4" stroke-linecap="round"/><path d="M200 40 l-3 11 M200 40 l11 3 M200 80 l-3 -11 M200 80 l11 -3" stroke="#C98A00" stroke-width="4" stroke-linecap="round"/>
         </svg>
         <h3>1. Knee rolls</h3>
         <p>Lie on your back, knees bent. Let both knees roll slowly to one side, then the other. 10 times.</p>
@@ -208,6 +210,32 @@ footer a{color:#fff}
         <p>Walk for 5 to 10 minutes. Round the block counts. Add a minute or two each week.</p>
       </div>
     </div>
+    <details class="more">
+      <summary>More exercises</summary>
+      <p>Try these when the first four feel easy. The same rule applies: a bit sore is OK.</p>
+      <div class="moves">
+        <div class="move">
+          <svg viewBox="0 0 220 120" role="img" aria-label="Person lying on their back with knees bent, lifting their hips off the floor"><line x1="20" y1="106" x2="200" y2="106" stroke="#0A5A8C" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="90" r="11" fill="#0F2A43"/><path d="M54 94 L112 66 L150 60 L164 102" fill="none" stroke="#0F2A43" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 97 L98 101" fill="none" stroke="#0F2A43" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 50 v-24 M112 26 l-8 9 M112 26 l8 9" fill="none" stroke="#C98A00" stroke-width="4" stroke-linecap="round"/></svg>
+          <h3>5. Bridge</h3>
+          <p>Lie on your back, knees bent, feet flat. Lift your bottom off the floor. Hold for 5 seconds, then lower slowly. 10 times.</p>
+        </div>
+        <div class="move">
+          <svg viewBox="0 0 220 120" role="img" aria-label="Person on hands and knees arching their back up and down"><line x1="20" y1="106" x2="200" y2="106" stroke="#0A5A8C" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="56" r="11" fill="#0F2A43"/><path d="M68 62 Q110 38 152 62 L152 102 L188 102" fill="none" stroke="#0F2A43" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 64 L70 102" fill="none" stroke="#0F2A43" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M110 14 v22 M110 14 l-7 8 M110 14 l7 8 M110 36 l-7 -8 M110 36 l7 -8" fill="none" stroke="#C98A00" stroke-width="4" stroke-linecap="round"/></svg>
+          <h3>6. Arch and dip</h3>
+          <p>Go on your hands and knees. Slowly arch your back up, then let it dip down. 10 times.</p>
+        </div>
+        <div class="move">
+          <svg viewBox="0 0 220 120" role="img" aria-label="Person kneeling and sitting back towards their heels with arms stretched forward"><line x1="20" y1="106" x2="200" y2="106" stroke="#0A5A8C" stroke-width="4" stroke-linecap="round"/><circle cx="80" cy="88" r="11" fill="#0F2A43"/><path d="M180 102 L122 102 L166 66 L100 84" fill="none" stroke="#0F2A43" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M98 86 L42 100" fill="none" stroke="#0F2A43" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M140 36 h34 M174 36 l-9 -7 M174 36 l-9 7" fill="none" stroke="#C98A00" stroke-width="4" stroke-linecap="round"/></svg>
+          <h3>7. Bottom to heels</h3>
+          <p>From your hands and knees, slowly sit back towards your heels. Hold for 10 seconds. 5 times.</p>
+        </div>
+        <div class="move">
+          <svg viewBox="0 0 220 120" role="img" aria-label="Person lying on their front pushing their chest up with their arms"><line x1="20" y1="106" x2="200" y2="106" stroke="#0A5A8C" stroke-width="4" stroke-linecap="round"/><circle cx="62" cy="46" r="11" fill="#0F2A43"/><path d="M192 100 L122 98 L78 62" fill="none" stroke="#0F2A43" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 66 L86 102" fill="none" stroke="#0F2A43" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 78 v-26 M40 52 l-8 9 M40 52 l8 9" fill="none" stroke="#C98A00" stroke-width="4" stroke-linecap="round"/></svg>
+          <h3>8. Lying back bend</h3>
+          <p>Lie on your front. Push up on your hands and keep your hips down. Hold for 5 seconds. 10 times.</p>
+        </div>
+      </div>
+    </details>
     <p class="tip"><b>Good days and bad days are normal.</b> On a bad day, do less, but try to do something.</p>
   </div>
 </section>
@@ -331,6 +359,16 @@ footer a{color:#fff}
     "Six things people say about back pain. Tap what you think.":"Sześć rzeczy, które ludzie mówią o bólu pleców. Wybierz, co o tym myślisz.",
     "True":"Prawda", "False":"Fałsz",
     "Four gentle moves":"Cztery łagodne ćwiczenia",
+    "More exercises":"Więcej ćwiczeń",
+    "Try these when the first four feel easy. The same rule applies: a bit sore is OK.":"Spróbuj ich, kiedy pierwsze cztery ćwiczenia są już łatwe. Zasada jest ta sama: lekki ból jest w porządku.",
+    "5. Bridge":"5. Mostek",
+    "Lie on your back, knees bent, feet flat. Lift your bottom off the floor. Hold for 5 seconds, then lower slowly. 10 times.":"Połóż się na plecach, ugnij kolana, stopy oprzyj płasko o podłogę. Unieś pośladki nad podłogę. Przytrzymaj 5 sekund, potem powoli opuść. 10 razy.",
+    "6. Arch and dip":"6. Koci grzbiet",
+    "Go on your hands and knees. Slowly arch your back up, then let it dip down. 10 times.":"Uklęknij i oprzyj się na dłoniach. Powoli wygnij plecy w górę, a potem pozwól im opaść w dół. 10 razy.",
+    "7. Bottom to heels":"7. Siad na piętach",
+    "From your hands and knees, slowly sit back towards your heels. Hold for 10 seconds. 5 times.":"Z klęku podpartego powoli przesuń pośladki w stronę pięt. Przytrzymaj 10 sekund. 5 razy.",
+    "8. Lying back bend":"8. Wyprost w leżeniu na brzuchu",
+    "Lie on your front. Push up on your hands and keep your hips down. Hold for 5 seconds. 10 times.":"Połóż się na brzuchu. Odepchnij się rękami i unieś tułów, a biodra zostaw na podłodze. Przytrzymaj 5 sekund. 10 razy.",
     "Do them once or twice a day. A bit sore is OK. Stop if the pain gets a lot worse and stays worse.":"Rób je raz lub dwa razy dziennie. Lekki ból jest w porządku. Przerwij, jeśli ból mocno się nasili i nie ustąpi.",
     "1. Knee rolls":"1. Kołysanie kolan na boki",
     "Lie on your back, knees bent. Let both knees roll slowly to one side, then the other. 10 times.":"Połóż się na plecach i ugnij kolana. Powoli opuść oba kolana na jedną stronę, potem na drugą. 10 razy.",
@@ -383,7 +421,7 @@ footer a{color:#fff}
   var hh=document.getElementById("hero-h"), hp=document.getElementById("hero-p"), hn=document.getElementById("hero-note");
   var skip={score:1,mine:1,"week-msg":1};
   var statics=Array.prototype.filter.call(
-    document.querySelectorAll(".btns a, .jump a, main h2, main h3, main p, main li, main legend, .chips span, .tag, footer p"),
+    document.querySelectorAll(".btns a, .jump a, main h2, main h3, main p, main li, main legend, main summary, .chips span, .tag, footer p"),
     function(e){ return !skip[e.id]; });
   statics.forEach(function(e){ e._en=e.innerHTML; });
 
@@ -410,7 +448,7 @@ footer a{color:#fff}
       if(!s){ lb.textContent=tr("Listening is not available here"); return; }
       if(s.speaking){ s.cancel(); lb.textContent=tr("Listen to this page"); return; }
       var text=[hh.textContent,hp.textContent].concat(
-        Array.prototype.map.call(document.querySelectorAll("main h2, main h3, main p, main li"),function(e){return e.textContent;})
+        Array.prototype.filter.call(document.querySelectorAll("main h2, main h3, main p, main li, main summary"),function(e){return e.offsetParent!==null;}).map(function(e){return e.textContent;})
       ).join(". ");
       var u=new SpeechSynthesisUtterance(text); u.lang = lang==="pl" ? "pl-PL" : "en-GB"; u.rate=0.95;
       u.onend=function(){ lb.textContent=tr("Listen to this page"); };
