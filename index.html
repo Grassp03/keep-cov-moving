@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keep Cov Moving</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout idea: one phone-width column of big, plain blocks; sky blue is Coventry's own colour. */
+  --ink:#0F2A43; --sky:#63B8EA; --sky-deep:#0A5A8C; --sun:#FFC53D; --paper:#F1F8FD; --card:#FFFFFF;
+  --alert:#A61B1B; --alert-bg:#FDECEC; --good:#12734A; --good-bg:#E5F6EE; --line:#C9DDEC;
+  --body:"Lexend", Verdana, Arial, sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.55}
+a{color:var(--sky-deep)}
+:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:1.75rem;margin-bottom:.4em}
+h3{font-size:1.2rem}
+p{margin:0 0 .8em}
+section{padding:44px 0}
+
+/* top bar */
+.top{background:var(--ink);color:#fff}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;padding-bottom:12px}
+.brand{font-weight:700;font-size:1.15rem;letter-spacing:.01em;display:flex;align-items:center;gap:10px}
+.brand svg{flex:none}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.langs button{font:inherit;font-size:.9rem;border:2px solid #ffffff55;background:transparent;color:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:var(--ink);font-weight:700}
+
+/* hero */
+.hero{background:var(--sky);padding:44px 0 48px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);margin-bottom:.35em}
+.hero p{font-size:1.25rem;max-width:30em}
+.hero .note{font-size:.9rem;background:#ffffffb0;border-radius:8px;padding:6px 10px;display:inline-block;margin-top:4px}
+.hero .note[hidden]{display:none}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.btn{font:inherit;font-weight:700;display:inline-block;text-decoration:none;border:0;border-radius:12px;padding:14px 20px;cursor:pointer;background:var(--ink);color:#fff}
+.btn.alt{background:var(--sun);color:var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.jump{background:var(--card);border-bottom:2px solid var(--line)}
+.jump .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;padding-top:12px;padding-bottom:12px;font-weight:700;font-size:1rem}
+.jump a{text-decoration:none;padding:4px 0;border-bottom:3px solid transparent}
+.jump a:hover{border-color:var(--sun)}
+
+/* quiz */
+.q{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
+.q .say{font-size:1.2rem;font-weight:700;margin-bottom:12px}
+.q .pick{display:flex;gap:10px}
+.q .pick button{flex:1;font:inherit;font-weight:700;padding:12px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.q .pick button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.q .ans{display:none;margin-top:12px;border-radius:10px;padding:12px 14px}
+.q.done .ans{display:block}
+.q .ans b{display:block;margin-bottom:2px}
+.q.right .ans{background:var(--good-bg)} .q.right .ans b{color:var(--good)}
+.q.wrong .ans{background:#FFF4D6} .q.wrong .ans b{color:#7A4B00}
+.score{margin-top:16px;font-weight:700;min-height:1.6em}
+
+/* moves */
+.moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+.move{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px}
+.move svg{width:100%;height:120px;display:block;margin-bottom:8px;background:var(--paper);border-radius:10px}
+.move p{margin:.3em 0 0;font-size:1rem}
+.tip{background:#FFF4D6;border-radius:12px;padding:14px 16px;margin-top:16px}
+
+/* plan */
+.plan{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
+.plan fieldset{border:0;padding:0;margin:0 0 14px}
+.plan legend{font-weight:700;padding:0;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0}
+.chips span{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:7px 14px;background:#fff}
+.chips input:checked + span{background:var(--ink);color:#fff}
+.chips input:focus-visible + span{outline:4px solid var(--sun);outline-offset:2px}
+.mine{background:var(--sky);border-radius:12px;padding:14px 16px;font-size:1.2rem;font-weight:700}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.week button{font:inherit;font-size:.95rem;padding:10px 0;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.week button[aria-pressed="true"]{background:var(--good);border-color:var(--good);color:#fff;font-weight:700}
+.small{font-size:.95rem}
+
+/* work */
+.list{display:grid;gap:10px;margin:14px 0 0;padding:0;list-style:none}
+.list li{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px}
+.list b{display:block}
+
+/* help */
+.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}
+.svc{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px}
+.svc .tag{display:inline-block;background:var(--good-bg);color:var(--good);font-weight:700;font-size:.85rem;border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.svc p{font-size:1rem;margin:.3em 0 0}
+.svc .tel{font-weight:700;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.urgent{background:var(--alert-bg);border:3px solid var(--alert);border-radius:16px;padding:18px}
+.urgent h2{color:var(--alert)}
+.urgent ul{margin:.4em 0 .8em;padding-left:1.2em}
+.urgent li{margin-bottom:.3em}
+
+footer{background:var(--ink);color:#DCEBF6;padding:28px 0;font-size:.95rem}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#63B8EA"/><circle cx="16.8" cy="9" r="2.5" fill="#0F2A43"/><path d="M16.3 12.1L15 19.6L11.1 27M15 19.6L19.4 23.1L20.7 27" fill="none" stroke="#0F2A43" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.9 13.4L11.5 17.8M16.3 13.4L20.7 17L22.9 15.2" fill="none" stroke="#0F2A43" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Keep Cov Moving
+    </div>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="pl" aria-pressed="false">Polski</button>
+      <button type="button" data-lang="pa" aria-pressed="false">ਪੰਜਾਬੀ</button>
+      <button type="button" data-lang="ro" aria-pressed="false">Română</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1 id="hero-h">Your back is stronger than you think.</h1>
+    <p id="hero-p">Most back pain gets better. Gentle movement helps. Find free help near you in Coventry.</p>
+    <p class="note" id="hero-note" hidden></p>
+    <div class="btns">
+      <a class="btn" href="#quiz">Test what you know</a>
+      <a class="btn alt" href="#help">Find free help</a>
+      <button class="btn ghost" type="button" id="listen">Listen to this page</button>
+    </div>
+  </div>
+</div>
+
+<nav class="jump" aria-label="On this page">
+  <div class="wrap">
+    <a href="#quiz">True or false?</a>
+    <a href="#move">Gentle moves</a>
+    <a href="#plan">My walking plan</a>
+    <a href="#work">Back pain and work</a>
+    <a href="#help">Free help</a>
+    <a href="#urgent">When it's urgent</a>
+  </div>
+</nav>
+
+<main>
+<section id="quiz">
+  <div class="wrap">
+    <h2>True or false?</h2>
+    <p>Six things people say about back pain. Tap what you think.</p>
+    <div id="quiz-list"></div>
+    <p class="score" id="score" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="move" style="background:#E3F1FA">
+  <div class="wrap">
+    <h2>Four gentle moves</h2>
+    <p>Do them once or twice a day. A bit sore is OK. Stop if the pain gets a lot worse and stays worse.</p>
+    <div class="moves">
+      <div class="move">
+        <svg viewBox="0 0 220 120" role="img" aria-label="Person lying on their back with knees bent, rolling knees to one side">
+          <line x1="20" y1="98" x2="200" y2="98" stroke="#0A5A8C" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="42" cy="82" r="11" fill="#0F2A43"/>
+          <path d="M56 86 L118 88 L146 52 L172 92" fill="none" stroke="#0F2A43" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M70 86 L98 94" stroke="#0F2A43" stroke-width="7" stroke-linecap="round"/>
+          <path d="M150 34 q16 -10 30 4" fill="none" stroke="#C98A00" stroke-width="4" stroke-linecap="round"/><path d="M180 38 l1 -11 M180 38 l-11 -2" stroke="#C98A00" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <h3>1. Knee rolls</h3>
+        <p>Lie on your back, knees bent. Let both knees roll slowly to one side, then the other. 10 times.</p>
+      </div>
+      <div class="move">
+        <svg viewBox="0 0 220 120" role="img" aria-label="Person lying on their back hugging one knee to their chest">
+          <line x1="20" y1="98" x2="200" y2="98" stroke="#0A5A8C" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="42" cy="82" r="11" fill="#0F2A43"/>
+          <path d="M56 86 L120 88 L192 90" fill="none" stroke="#0F2A43" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M120 88 L104 52 L132 46" fill="none" stroke="#0F2A43" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M70 84 L106 58" stroke="#0F2A43" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+        <h3>2. Knee hugs</h3>
+        <p>Lie on your back. Bring one knee up towards your chest. Hold for 5 seconds. 5 times each leg.</p>
+      </div>
+      <div class="move">
+        <svg viewBox="0 0 220 120" role="img" aria-label="Person standing up from a chair">
+          <line x1="20" y1="106" x2="200" y2="106" stroke="#0A5A8C" stroke-width="4" stroke-linecap="round"/>
+          <path d="M52 50 L52 104 M52 78 L92 78 L92 104" fill="none" stroke="#0A5A8C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="124" cy="26" r="11" fill="#0F2A43"/>
+          <path d="M118 40 L98 72 L132 74 L128 104" fill="none" stroke="#0F2A43" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M116 46 L146 60" stroke="#0F2A43" stroke-width="7" stroke-linecap="round"/>
+          <path d="M166 70 v-30" stroke="#C98A00" stroke-width="4" stroke-linecap="round"/><path d="M166 40 l-8 9 M166 40 l8 9" stroke="#C98A00" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <h3>3. Sit to stand</h3>
+        <p>Sit on a chair. Stand up, then sit down slowly. Use your hands if you need to. 10 times.</p>
+      </div>
+      <div class="move">
+        <svg viewBox="0 0 220 120" role="img" aria-label="Person walking">
+          <line x1="20" y1="106" x2="200" y2="106" stroke="#0A5A8C" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="114" cy="22" r="11" fill="#0F2A43"/>
+          <path d="M112 36 L106 70 L88 104 M106 70 L126 86 L132 104" fill="none" stroke="#0F2A43" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M110 42 L90 62 M112 42 L132 58 L142 50" fill="none" stroke="#0F2A43" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3>4. A short walk</h3>
+        <p>Walk for 5 to 10 minutes. Round the block counts. Add a minute or two each week.</p>
+      </div>
+    </div>
+    <p class="tip"><b>Good days and bad days are normal.</b> On a bad day, do less, but try to do something.</p>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="wrap">
+    <h2>My walking plan</h2>
+    <p>People who make a clear plan are more likely to stick to it. Pick a plan you could do even on a bad day.</p>
+    <form class="plan" id="plan-form">
+      <fieldset>
+        <legend>How long?</legend>
+        <div class="chips" id="mins">
+          <label><input type="radio" name="mins" id="mins-5" value="5"><span>5 minutes</span></label>
+          <label><input type="radio" name="mins" id="mins-10" value="10" checked><span>10 minutes</span></label>
+          <label><input type="radio" name="mins" id="mins-15" value="15"><span>15 minutes</span></label>
+          <label><input type="radio" name="mins" id="mins-20" value="20"><span>20 minutes</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>When?</legend>
+        <div class="chips" id="when">
+          <label><input type="radio" name="when" id="when-1" value="before work"><span>Before work</span></label>
+          <label><input type="radio" name="when" id="when-2" value="on my break"><span>On my break</span></label>
+          <label><input type="radio" name="when" id="when-3" value="after work" checked><span>After work</span></label>
+          <label><input type="radio" name="when" id="when-4" value="after the school run"><span>After the school run</span></label>
+          <label><input type="radio" name="when" id="when-5" value="after tea"><span>After tea</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Who with?</legend>
+        <div class="chips" id="who">
+          <label><input type="radio" name="who" id="who-1" value="" checked><span>On my own</span></label>
+          <label><input type="radio" name="who" id="who-2" value=" with a friend"><span>With a friend</span></label>
+          <label><input type="radio" name="who" id="who-3" value=" with my family"><span>With family</span></label>
+          <label><input type="radio" name="who" id="who-4" value=" with the dog"><span>With the dog</span></label>
+        </div>
+      </fieldset>
+      <p class="mine" id="mine" aria-live="polite"></p>
+      <p style="font-weight:700;margin:16px 0 0">Tap each day you walk this week:</p>
+      <div class="week" id="week"></div>
+      <p class="small" id="week-msg" aria-live="polite" style="margin-top:10px"></p>
+      <p class="small" style="margin:0;color:#3d5a73">Your plan stays on this phone or computer only. Nobody else can see it.</p>
+    </form>
+  </div>
+</section>
+
+<section id="work" style="background:#E3F1FA">
+  <div class="wrap">
+    <h2>Back pain and work</h2>
+    <p>You do not need to be free of pain to work. Staying in work, or getting back soon, helps most people's backs get better.</p>
+    <ul class="list">
+      <li><b>Tell your boss or supervisor early.</b>Ask what could change for a few weeks: lighter loads, shorter shifts, more breaks or a different job on the line.</li>
+      <li><b>Change position often.</b>Driving, standing or lifting all day? Move for a minute or two every half hour if you can.</li>
+      <li><b>Ask about a fit note that says "may be fit for work".</b>A GP or physio can write down changes that would help you stay at work. It does not have to say you are off sick.</li>
+      <li><b>Lifting is not banned.</b>Build back up bit by bit. Your back gets stronger when you use it.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="help">
+  <div class="wrap">
+    <h2>Free help in Coventry</h2>
+    <p>You do not have to sort this out on your own.</p>
+    <div class="help">
+      <div class="svc"><span class="tag">Free</span><h3>See a physio at your GP surgery</h3><p>Many Coventry GP surgeries have a physiotherapist. Ring your surgery and ask for an appointment with <b>the physio</b> for your back.</p></div>
+      <div class="svc"><span class="tag">Free</span><h3>Coventry Wellbeing Walks</h3><p>Easy 2-mile group walks. Just turn up.</p><p>Xcel Leisure Centre: Tuesday 11am<br>Moat House: Tuesday 1pm<br>Centre AT7: Wednesday 11am<br>Henley Green: Thursday 1pm</p><p class="tel">024 7625 2500</p></div>
+      <div class="svc"><span class="tag">Free</span><h3>Healthy Lifestyles Coventry</h3><p>Help to be more active, stop smoking or lose weight. Interpreters available.</p><p class="tel">0800 122 3780</p></div>
+      <div class="svc"><span class="tag">Free</span><h3>NHS Talking Therapies</h3><p>Pain, stress, low mood and poor sleep feed each other. You can refer yourself if you are 16 or over.</p><p class="tel">024 7667 1090</p></div>
+      <div class="svc"><span class="tag">Low cost</span><h3>Go CV+ card</h3><p>Cheaper gym, swim and classes at Coventry leisure centres if you get benefits such as Universal Credit. Ask at any CV Life centre or library.</p></div>
+      <div class="svc"><span class="tag">Free</span><h3>Not online at home?</h3><p>Coventry libraries have free computers and Wi-Fi. Ask at your nearest library.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="urgent" style="padding-top:0">
+  <div class="wrap">
+    <div class="urgent">
+      <h2>When it's urgent</h2>
+      <p><b>Call 999 or go to A&amp;E now</b> if you have back pain and:</p>
+      <ul>
+        <li>numbness or tingling around your bottom or genitals</li>
+        <li>you cannot pee, or you cannot control your pee or poo</li>
+        <li>weakness or numbness in both legs</li>
+        <li>it started after a serious accident, such as a car crash or a fall from height</li>
+      </ul>
+      <p><b>Call 111 or ask for an urgent GP appointment</b> if you have back pain and a high temperature, you have lost weight without trying, you have had cancer, or the pain is much worse at night.</p>
+      <p style="margin:0">These are rare. Most back pain is not serious.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0">This page gives general information. It follows NICE guideline NG59 and Chartered Society of Physiotherapy advice on back pain. For advice about your own back, speak to a physiotherapist, pharmacist or GP, or call NHS 111.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* ---------- language demo ---------- */
+  var T = {
+    en:{h:"Your back is stronger than you think.",p:"Most back pain gets better. Gentle movement helps. Find free help near you in Coventry.",n:""},
+    pl:{h:"Twoje plecy są mocniejsze, niż myślisz.",p:"Ból pleców zwykle mija. Łagodny ruch pomaga. Znajdź bezpłatną pomoc blisko siebie w Coventry.",n:"Na razie przetłumaczono tylko tę część."},
+    pa:{h:"ਤੁਹਾਡੀ ਪਿੱਠ ਤੁਹਾਡੀ ਸੋਚ ਨਾਲੋਂ ਵੱਧ ਮਜ਼ਬੂਤ ਹੈ।",p:"ਪਿੱਠ ਦਾ ਦਰਦ ਜ਼ਿਆਦਾਤਰ ਠੀਕ ਹੋ ਜਾਂਦਾ ਹੈ। ਹਲਕੀ ਹਿਲਜੁਲ ਮਦਦ ਕਰਦੀ ਹੈ। ਕੋਵੈਂਟਰੀ ਵਿੱਚ ਆਪਣੇ ਨੇੜੇ ਮੁਫ਼ਤ ਮਦਦ ਲੱਭੋ।",n:"ਹੁਣ ਤੱਕ ਸਿਰਫ਼ ਇਸ ਹਿੱਸੇ ਦਾ ਅਨੁਵਾਦ ਕੀਤਾ ਗਿਆ ਹੈ।"},
+    ro:{h:"Spatele tău este mai puternic decât crezi.",p:"De cele mai multe ori, durerea de spate trece. Mișcarea ușoară ajută. Găsește ajutor gratuit aproape de tine, în Coventry.",n:"Deocamdată este tradusă doar această parte."}
+  };
+  var lang="en";
+  var hh=document.getElementById("hero-h"), hp=document.getElementById("hero-p"), hn=document.getElementById("hero-note");
+  document.querySelectorAll(".langs button").forEach(function(b){
+    b.addEventListener("click",function(){
+      lang=b.dataset.lang;
+      document.querySelectorAll(".langs button").forEach(function(x){x.setAttribute("aria-pressed", x===b ? "true":"false");});
+      hh.textContent=T[lang].h; hp.textContent=T[lang].p;
+      hh.lang=lang; hp.lang=lang;
+      hn.hidden = !T[lang].n;
+      hn.textContent = T[lang].n || ""; hn.lang = lang;
+    });
+  });
+
+  /* ---------- listen ---------- */
+  var lb=document.getElementById("listen");
+  lb.addEventListener("click",function(){
+    try{
+      var s=window.speechSynthesis;
+      if(!s){ lb.textContent="Listening is not available here"; return; }
+      if(s.speaking){ s.cancel(); lb.textContent="Listen to this page"; return; }
+      var text=[hh.textContent,hp.textContent].concat(
+        Array.prototype.map.call(document.querySelectorAll("main h2, main h3, main p, main li"),function(e){return e.textContent;})
+      ).join(". ");
+      var u=new SpeechSynthesisUtterance(text); u.lang="en-GB"; u.rate=0.95;
+      u.onend=function(){ lb.textContent="Listen to this page"; };
+      s.speak(u); lb.textContent="Stop listening";
+    }catch(e){ lb.textContent="Listening is not available here"; }
+  });
+
+  /* ---------- quiz ---------- */
+  var Q=[
+    {s:"If my back hurts, I should rest in bed until it gets better.",a:false,why:"Staying in bed slows you down. Keep doing normal things, little and often. Movement helps your back heal."},
+    {s:"Pain means I am damaging my back.",a:false,why:"Hurt does not always mean harm. Your back is strong. Pain works like an alarm, and stress, worry and tiredness can turn the alarm up."},
+    {s:"I need a scan to find out what is wrong.",a:false,why:"Most people do not need a scan. Scans often show normal changes, like grey hair on the inside. A physio or GP can check your back without one."},
+    {s:"Bending and lifting are bad for my back.",a:false,why:"Backs are made to bend and lift. After a bad spell, build back up bit by bit."},
+    {s:"Walking and staying in work help my back get better.",a:true,why:"People who keep moving and stay in work, even on lighter jobs for a while, tend to get better faster."},
+    {s:"Stress, worry and poor sleep can make back pain worse.",a:true,why:"Pain is not only about your back. Money worries, low mood and bad sleep can all make it feel worse. Getting help with these helps your back too."}
+  ];
+  var list=document.getElementById("quiz-list"), score=document.getElementById("score"), done=0, right=0;
+  Q.forEach(function(q,i){
+    var d=document.createElement("div"); d.className="q";
+    d.innerHTML='<p class="say"></p><div class="pick"><button type="button" aria-pressed="false">True</button><button type="button" aria-pressed="false">False</button></div><div class="ans"><b></b><span></span></div>';
+    d.querySelector(".say").textContent=(i+1)+". "+q.s;
+    var bs=d.querySelectorAll("button");
+    function pick(v,btn){
+      if(d.classList.contains("done")) return;
+      btn.setAttribute("aria-pressed","true");
+      var ok=(v===q.a); d.classList.add("done", ok?"right":"wrong");
+      d.querySelector(".ans b").textContent=(ok?"That's right. ":"Lots of people think that. ")+"This is "+(q.a?"true.":"false.");
+      d.querySelector(".ans span").textContent=q.why;
+      done++; if(ok) right++;
+      if(done===Q.length){ score.textContent="You got "+right+" out of "+Q.length+". "+(right>=5?"You know your back well.":"Now you know more than most people."); }
+    }
+    bs[0].addEventListener("click",function(){pick(true,bs[0]);});
+    bs[1].addEventListener("click",function(){pick(false,bs[1]);});
+    list.appendChild(d);
+  });
+
+  /* ---------- plan ---------- */
+  var KEY="kcm-plan-v1", days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  var st={mins:"10",when:"after work",who:"",done:[]};
+  try{ var sv=JSON.parse(localStorage.getItem(KEY)); if(sv && sv.done) st=sv; }catch(e){}
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
+  var form=document.getElementById("plan-form"), mine=document.getElementById("mine"), week=document.getElementById("week"), wmsg=document.getElementById("week-msg");
+  ["mins","when","who"].forEach(function(n){
+    form.querySelectorAll('input[name="'+n+'"]').forEach(function(r){ if(r.value===st[n]) r.checked=true; });
+  });
+  function show(){
+    mine.textContent="I will walk for "+st.mins+" minutes "+st.when+st.who+".";
+    var n=st.done.length;
+    wmsg.textContent = n===0 ? "No walks ticked yet this week." : (n+" walk"+(n>1?"s":"")+" this week. "+(n>=3?"Brilliant. That is how backs get stronger.":"Good start. Every walk counts."));
+  }
+  days.forEach(function(dn){
+    var b=document.createElement("button"); b.type="button"; b.textContent=dn;
+    b.setAttribute("aria-pressed", st.done.indexOf(dn)>-1 ? "true":"false");
+    b.addEventListener("click",function(){
+      var i=st.done.indexOf(dn); if(i>-1) st.done.splice(i,1); else st.done.push(dn);
+      b.setAttribute("aria-pressed", i>-1 ? "false":"true"); save(); show();
+    });
+    week.appendChild(b);
+  });
+  form.addEventListener("change",function(e){ if(e.target.name){ st[e.target.name]=e.target.value; save(); show(); } });
+  form.addEventListener("submit",function(e){ e.preventDefault(); });
+  show();
+})();
+</script>
+</body>
+</html>
