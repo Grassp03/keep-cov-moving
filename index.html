@@ -308,24 +308,98 @@ footer a{color:#fff}
 
 <script>
 (function(){
-  /* ---------- language demo ---------- */
+  /* ---------- languages: English and Polish are complete; Punjabi and Romanian have the opening lines ---------- */
   var T = {
     en:{h:"Your back is stronger than you think.",p:"Most back pain gets better. Gentle movement helps. Find free help near you in Coventry.",n:""},
-    pl:{h:"Twoje plecy są mocniejsze, niż myślisz.",p:"Ból pleców zwykle mija. Łagodny ruch pomaga. Znajdź bezpłatną pomoc blisko siebie w Coventry.",n:"Na razie przetłumaczono tylko tę część."},
+    pl:{h:"Twoje plecy są mocniejsze, niż myślisz.",p:"Ból pleców zwykle mija. Łagodny ruch pomaga. Znajdź bezpłatną pomoc blisko siebie w Coventry.",n:""},
     pa:{h:"ਤੁਹਾਡੀ ਪਿੱਠ ਤੁਹਾਡੀ ਸੋਚ ਨਾਲੋਂ ਵੱਧ ਮਜ਼ਬੂਤ ਹੈ।",p:"ਪਿੱਠ ਦਾ ਦਰਦ ਜ਼ਿਆਦਾਤਰ ਠੀਕ ਹੋ ਜਾਂਦਾ ਹੈ। ਹਲਕੀ ਹਿਲਜੁਲ ਮਦਦ ਕਰਦੀ ਹੈ। ਕੋਵੈਂਟਰੀ ਵਿੱਚ ਆਪਣੇ ਨੇੜੇ ਮੁਫ਼ਤ ਮਦਦ ਲੱਭੋ।",n:"ਹੁਣ ਤੱਕ ਸਿਰਫ਼ ਇਸ ਹਿੱਸੇ ਦਾ ਅਨੁਵਾਦ ਕੀਤਾ ਗਿਆ ਹੈ।"},
     ro:{h:"Spatele tău este mai puternic decât crezi.",p:"De cele mai multe ori, durerea de spate trece. Mișcarea ușoară ajută. Găsește ajutor gratuit aproape de tine, în Coventry.",n:"Deocamdată este tradusă doar această parte."}
   };
+  /* Polish text, keyed by the English it replaces */
+  var PL = {
+    "Test what you know":"Sprawdź, co wiesz",
+    "Find free help":"Znajdź bezpłatną pomoc",
+    "Listen to this page":"Posłuchaj tej strony",
+    "Stop listening":"Zatrzymaj",
+    "Listening is not available here":"Odsłuchiwanie nie jest tu dostępne",
+    "True or false?":"Prawda czy fałsz?",
+    "Gentle moves":"Łagodne ćwiczenia",
+    "My walking plan":"Mój plan spacerów",
+    "Back pain and work":"Ból pleców a praca",
+    "Free help":"Bezpłatna pomoc",
+    "When it's urgent":"Kiedy to pilne",
+    "Six things people say about back pain. Tap what you think.":"Sześć rzeczy, które ludzie mówią o bólu pleców. Wybierz, co o tym myślisz.",
+    "True":"Prawda", "False":"Fałsz",
+    "Four gentle moves":"Cztery łagodne ćwiczenia",
+    "Do them once or twice a day. A bit sore is OK. Stop if the pain gets a lot worse and stays worse.":"Rób je raz lub dwa razy dziennie. Lekki ból jest w porządku. Przerwij, jeśli ból mocno się nasili i nie ustąpi.",
+    "1. Knee rolls":"1. Kołysanie kolan na boki",
+    "Lie on your back, knees bent. Let both knees roll slowly to one side, then the other. 10 times.":"Połóż się na plecach i ugnij kolana. Powoli opuść oba kolana na jedną stronę, potem na drugą. 10 razy.",
+    "2. Knee hugs":"2. Przyciąganie kolana",
+    "Lie on your back. Bring one knee up towards your chest. Hold for 5 seconds. 5 times each leg.":"Połóż się na plecach. Przyciągnij jedno kolano w stronę klatki piersiowej. Przytrzymaj 5 sekund. 5 razy każdą nogą.",
+    "3. Sit to stand":"3. Wstawanie z krzesła",
+    "Sit on a chair. Stand up, then sit down slowly. Use your hands if you need to. 10 times.":"Usiądź na krześle. Wstań, a potem powoli usiądź. W razie potrzeby pomóż sobie rękami. 10 razy.",
+    "4. A short walk":"4. Krótki spacer",
+    "Walk for 5 to 10 minutes. Round the block counts. Add a minute or two each week.":"Spaceruj przez 5 do 10 minut. Liczy się nawet spacer wokół bloku. Co tydzień dodawaj minutę lub dwie.",
+    "<b>Good days and bad days are normal.</b> On a bad day, do less, but try to do something.":"<b>Lepsze i gorsze dni to coś normalnego.</b> W gorszy dzień zrób mniej, ale postaraj się zrobić cokolwiek.",
+    "People who make a clear plan are more likely to stick to it. Pick a plan you could do even on a bad day.":"Osoby, które mają jasny plan, częściej się go trzymają. Wybierz plan, który dasz radę wykonać nawet w gorszy dzień.",
+    "How long?":"Jak długo?", "5 minutes":"5 minut", "10 minutes":"10 minut", "15 minutes":"15 minut", "20 minutes":"20 minut",
+    "When?":"Kiedy?", "Before work":"Przed pracą", "On my break":"W czasie przerwy", "After work":"Po pracy", "After the school run":"Po odprowadzeniu dzieci do szkoły", "After tea":"Po kolacji",
+    "Who with?":"Z kim?", "On my own":"W pojedynkę", "With a friend":"Z kimś znajomym", "With family":"Z rodziną", "With the dog":"Z psem",
+    "Tap each day you walk this week:":"Zaznacz dni, w które w tym tygodniu był spacer:",
+    "Your plan stays on this phone or computer only. Nobody else can see it.":"Twój plan zostaje tylko na tym telefonie lub komputerze. Nikt inny go nie widzi.",
+    "You do not need to be free of pain to work. Staying in work, or getting back soon, helps most people's backs get better.":"Nie musisz czekać, aż ból całkiem minie, żeby pracować. Pozostanie w pracy lub szybki powrót do niej pomaga większości osób wyzdrowieć.",
+    "<b>Tell your boss or supervisor early.</b>Ask what could change for a few weeks: lighter loads, shorter shifts, more breaks or a different job on the line.":"<b>Powiedz o tym szefowi lub przełożonemu jak najwcześniej.</b>Zapytaj, co można zmienić na kilka tygodni: lżejsze ładunki, krótsze zmiany, więcej przerw albo inne stanowisko na linii.",
+    "<b>Change position often.</b>Driving, standing or lifting all day? Move for a minute or two every half hour if you can.":"<b>Często zmieniaj pozycję.</b>Cały dzień jeździsz, stoisz albo dźwigasz? Jeśli możesz, co pół godziny poruszaj się przez minutę lub dwie.",
+    "<b>Ask about a fit note that says \"may be fit for work\".</b>A GP or physio can write down changes that would help you stay at work. It does not have to say you are off sick.":"<b>Zapytaj o zaświadczenie „fit note” z adnotacją „may be fit for work” (możesz pracować, jeśli praca zostanie dostosowana).</b>Lekarz rodzinny (GP) lub fizjoterapeuta może wpisać w nim zmiany, które pomogą Ci zostać w pracy. Nie musi w nim być napisane, że jesteś na zwolnieniu chorobowym.",
+    "<b>Lifting is not banned.</b>Build back up bit by bit. Your back gets stronger when you use it.":"<b>Dźwiganie nie jest zakazane.</b>Wracaj do niego stopniowo. Plecy stają się mocniejsze, kiedy ich używasz.",
+    "Free help in Coventry":"Bezpłatna pomoc w Coventry",
+    "You do not have to sort this out on your own.":"Nie musisz radzić sobie z tym w pojedynkę.",
+    "Free":"Bezpłatnie", "Low cost":"Tanio",
+    "See a physio at your GP surgery":"Fizjoterapeuta w Twojej przychodni (GP)",
+    "Many Coventry GP surgeries have a physiotherapist. Ring your surgery and ask for an appointment with <b>the physio</b> for your back.":"W wielu przychodniach w Coventry pracuje fizjoterapeuta. Zadzwoń do swojej przychodni i poproś o wizytę u <b>fizjoterapeuty (po angielsku: the physio)</b> w sprawie pleców.",
+    "Coventry Wellbeing Walks":"Coventry Wellbeing Walks (spacery w grupie)",
+    "Easy 2-mile group walks. Just turn up.":"Łatwe spacery w grupie, około 3 km. Wystarczy przyjść.",
+    "Xcel Leisure Centre: Tuesday 11am<br>Moat House: Tuesday 1pm<br>Centre AT7: Wednesday 11am<br>Henley Green: Thursday 1pm":"Xcel Leisure Centre: wtorek 11:00<br>Moat House: wtorek 13:00<br>Centre AT7: środa 11:00<br>Henley Green: czwartek 13:00",
+    "Help to be more active, stop smoking or lose weight. Interpreters available.":"Pomoc w zwiększeniu aktywności, rzuceniu palenia lub schudnięciu. Dostępni są tłumacze.",
+    "NHS Talking Therapies":"NHS Talking Therapies (pomoc psychologiczna)",
+    "Pain, stress, low mood and poor sleep feed each other. You can refer yourself if you are 16 or over.":"Ból, stres, obniżony nastrój i kłopoty ze snem wzajemnie się nasilają. Możesz zgłosić się bez skierowania, jeśli masz co najmniej 16 lat.",
+    "Go CV+ card":"Karta Go CV+",
+    "Cheaper gym, swim and classes at Coventry leisure centres if you get benefits such as Universal Credit. Ask at any CV Life centre or library.":"Tańsza siłownia, basen i zajęcia w ośrodkach sportowych w Coventry, jeśli pobierasz zasiłki, na przykład Universal Credit. Zapytaj w dowolnym ośrodku CV Life lub w bibliotece.",
+    "Not online at home?":"Nie masz internetu w domu?",
+    "Coventry libraries have free computers and Wi-Fi. Ask at your nearest library.":"W bibliotekach w Coventry są bezpłatne komputery i Wi-Fi. Zapytaj w najbliższej bibliotece.",
+    "<b>Call 999 or go to A&amp;E now</b> if you have back pain and:":"<b>Od razu zadzwoń pod 999 lub jedź na oddział ratunkowy (A&amp;E, czyli SOR)</b>, jeśli bolą Cię plecy i:",
+    "numbness or tingling around your bottom or genitals":"czujesz drętwienie lub mrowienie w kroczu, w okolicy pośladków lub narządów płciowych",
+    "you cannot pee, or you cannot control your pee or poo":"nie możesz oddać moczu albo nie możesz utrzymać moczu lub stolca",
+    "weakness or numbness in both legs":"czujesz osłabienie lub drętwienie w obu nogach",
+    "it started after a serious accident, such as a car crash or a fall from height":"ból zaczął się po poważnym wypadku, na przykład po wypadku samochodowym lub upadku z wysokości",
+    "<b>Call 111 or ask for an urgent GP appointment</b> if you have back pain and a high temperature, you have lost weight without trying, you have had cancer, or the pain is much worse at night.":"<b>Zadzwoń pod 111 lub poproś o pilną wizytę u lekarza rodzinnego (GP)</b>, jeśli bolą Cię plecy i do tego: masz gorączkę, chudniesz, choć się nie odchudzasz, masz za sobą raka albo ból jest dużo silniejszy w nocy.",
+    "These are rare. Most back pain is not serious.":"Takie sytuacje są rzadkie. Ból pleców zwykle nie jest groźny.",
+    "This page gives general information. It follows NICE guideline NG59 and Chartered Society of Physiotherapy advice on back pain. For advice about your own back, speak to a physiotherapist, pharmacist or GP, or call NHS 111.":"Ta strona zawiera ogólne informacje. Jest zgodna z wytycznymi NICE NG59 i zaleceniami Chartered Society of Physiotherapy dotyczącymi bólu pleców. Jeśli chcesz porady w sprawie swoich pleców, porozmawiaj z fizjoterapeutą, farmaceutą lub lekarzem rodzinnym (GP) albo zadzwoń pod numer 111 (NHS 111)."
+  };
   var lang="en";
+  function norm(s){ return s.replace(/\s+/g," ").trim(); }
+  function tr(s){ return (lang==="pl" && PL[norm(s)]) || s; }
+
   var hh=document.getElementById("hero-h"), hp=document.getElementById("hero-p"), hn=document.getElementById("hero-note");
+  var skip={score:1,mine:1,"week-msg":1};
+  var statics=Array.prototype.filter.call(
+    document.querySelectorAll(".btns a, .jump a, main h2, main h3, main p, main li, main legend, .chips span, .tag, footer p"),
+    function(e){ return !skip[e.id]; });
+  statics.forEach(function(e){ e._en=e.innerHTML; });
+
+  function setLang(l){
+    lang = T[l] ? l : "en";
+    document.documentElement.lang = lang;
+    document.querySelectorAll(".langs button").forEach(function(x){ x.setAttribute("aria-pressed", x.dataset.lang===lang ? "true":"false"); });
+    hh.textContent=T[lang].h; hp.textContent=T[lang].p;
+    hn.hidden = !T[lang].n; hn.textContent = T[lang].n || "";
+    statics.forEach(function(e){ e.innerHTML = tr(e._en); });
+    try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+    lb.textContent = tr("Listen to this page");
+    renderQuiz(); renderWeek(); show();
+  }
   document.querySelectorAll(".langs button").forEach(function(b){
-    b.addEventListener("click",function(){
-      lang=b.dataset.lang;
-      document.querySelectorAll(".langs button").forEach(function(x){x.setAttribute("aria-pressed", x===b ? "true":"false");});
-      hh.textContent=T[lang].h; hp.textContent=T[lang].p;
-      hh.lang=lang; hp.lang=lang;
-      hn.hidden = !T[lang].n;
-      hn.textContent = T[lang].n || ""; hn.lang = lang;
-    });
+    b.addEventListener("click",function(){ setLang(b.dataset.lang); });
   });
 
   /* ---------- listen ---------- */
@@ -333,48 +407,66 @@ footer a{color:#fff}
   lb.addEventListener("click",function(){
     try{
       var s=window.speechSynthesis;
-      if(!s){ lb.textContent="Listening is not available here"; return; }
-      if(s.speaking){ s.cancel(); lb.textContent="Listen to this page"; return; }
+      if(!s){ lb.textContent=tr("Listening is not available here"); return; }
+      if(s.speaking){ s.cancel(); lb.textContent=tr("Listen to this page"); return; }
       var text=[hh.textContent,hp.textContent].concat(
         Array.prototype.map.call(document.querySelectorAll("main h2, main h3, main p, main li"),function(e){return e.textContent;})
       ).join(". ");
-      var u=new SpeechSynthesisUtterance(text); u.lang="en-GB"; u.rate=0.95;
-      u.onend=function(){ lb.textContent="Listen to this page"; };
-      s.speak(u); lb.textContent="Stop listening";
-    }catch(e){ lb.textContent="Listening is not available here"; }
+      var u=new SpeechSynthesisUtterance(text); u.lang = lang==="pl" ? "pl-PL" : "en-GB"; u.rate=0.95;
+      u.onend=function(){ lb.textContent=tr("Listen to this page"); };
+      s.speak(u); lb.textContent=tr("Stop listening");
+    }catch(e){ lb.textContent=tr("Listening is not available here"); }
   });
 
   /* ---------- quiz ---------- */
   var Q=[
-    {s:"If my back hurts, I should rest in bed until it gets better.",a:false,why:"Staying in bed slows you down. Keep doing normal things, little and often. Movement helps your back heal."},
-    {s:"Pain means I am damaging my back.",a:false,why:"Hurt does not always mean harm. Your back is strong. Pain works like an alarm, and stress, worry and tiredness can turn the alarm up."},
-    {s:"I need a scan to find out what is wrong.",a:false,why:"Most people do not need a scan. Scans often show normal changes, like grey hair on the inside. A physio or GP can check your back without one."},
-    {s:"Bending and lifting are bad for my back.",a:false,why:"Backs are made to bend and lift. After a bad spell, build back up bit by bit."},
-    {s:"Walking and staying in work help my back get better.",a:true,why:"People who keep moving and stay in work, even on lighter jobs for a while, tend to get better faster."},
-    {s:"Stress, worry and poor sleep can make back pain worse.",a:true,why:"Pain is not only about your back. Money worries, low mood and bad sleep can all make it feel worse. Getting help with these helps your back too."}
+    {s:"If my back hurts, I should rest in bed until it gets better.",a:false,why:"Staying in bed slows you down. Keep doing normal things, little and often. Movement helps your back heal.",
+     pl:"Kiedy bolą plecy, trzeba leżeć w łóżku, aż ból minie.",plwhy:"Leżenie w łóżku spowalnia powrót do zdrowia. Rób to, co zwykle, po trochu i często. Ruch pomaga plecom wyzdrowieć."},
+    {s:"Pain means I am damaging my back.",a:false,why:"Hurt does not always mean harm. Your back is strong. Pain works like an alarm, and stress, worry and tiredness can turn the alarm up.",
+     pl:"Ból oznacza, że uszkadzam sobie plecy.",plwhy:"Ból nie zawsze oznacza uszkodzenie. Twoje plecy są mocne. Ból działa jak alarm, a stres, zmartwienia i zmęczenie mogą sprawić, że ten alarm dzwoni głośniej."},
+    {s:"I need a scan to find out what is wrong.",a:false,why:"Most people do not need a scan. Scans often show normal changes, like grey hair on the inside. A physio or GP can check your back without one.",
+     pl:"Potrzebuję rezonansu lub prześwietlenia, żeby dowiedzieć się, co jest nie tak.",plwhy:"Większość osób nie potrzebuje takich badań. Często pokazują one normalne zmiany, takie jak siwe włosy, tylko w środku ciała. Fizjoterapeuta lub lekarz rodzinny (GP) może zbadać Twoje plecy bez nich."},
+    {s:"Bending and lifting are bad for my back.",a:false,why:"Backs are made to bend and lift. After a bad spell, build back up bit by bit.",
+     pl:"Schylanie się i podnoszenie szkodzą moim plecom.",plwhy:"Plecy są stworzone do schylania się i podnoszenia. Po gorszym okresie wracaj do tego stopniowo."},
+    {s:"Walking and staying in work help my back get better.",a:true,why:"People who keep moving and stay in work, even on lighter jobs for a while, tend to get better faster.",
+     pl:"Spacery i pozostanie w pracy pomagają moim plecom wyzdrowieć.",plwhy:"Osoby, które pozostają aktywne i nie rezygnują z pracy, nawet jeśli przez jakiś czas wykonują lżejsze zadania, zwykle szybciej wracają do zdrowia."},
+    {s:"Stress, worry and poor sleep can make back pain worse.",a:true,why:"Pain is not only about your back. Money worries, low mood and bad sleep can all make it feel worse. Getting help with these helps your back too.",
+     pl:"Stres, zmartwienia i kłopoty ze snem mogą nasilać ból pleców.",plwhy:"Ból to nie tylko sprawa pleców. Kłopoty z pieniędzmi, obniżony nastrój i słaby sen mogą go nasilać. Pomoc w tych sprawach pomaga też Twoim plecom."}
   ];
-  var list=document.getElementById("quiz-list"), score=document.getElementById("score"), done=0, right=0;
-  Q.forEach(function(q,i){
-    var d=document.createElement("div"); d.className="q";
-    d.innerHTML='<p class="say"></p><div class="pick"><button type="button" aria-pressed="false">True</button><button type="button" aria-pressed="false">False</button></div><div class="ans"><b></b><span></span></div>';
-    d.querySelector(".say").textContent=(i+1)+". "+q.s;
-    var bs=d.querySelectorAll("button");
-    function pick(v,btn){
-      if(d.classList.contains("done")) return;
-      btn.setAttribute("aria-pressed","true");
-      var ok=(v===q.a); d.classList.add("done", ok?"right":"wrong");
-      d.querySelector(".ans b").textContent=(ok?"That's right. ":"Lots of people think that. ")+"This is "+(q.a?"true.":"false.");
-      d.querySelector(".ans span").textContent=q.why;
-      done++; if(ok) right++;
-      if(done===Q.length){ score.textContent="You got "+right+" out of "+Q.length+". "+(right>=5?"You know your back well.":"Now you know more than most people."); }
-    }
-    bs[0].addEventListener("click",function(){pick(true,bs[0]);});
-    bs[1].addEventListener("click",function(){pick(false,bs[1]);});
-    list.appendChild(d);
-  });
+  var list=document.getElementById("quiz-list"), score=document.getElementById("score");
+  function renderQuiz(){
+    var pl = lang==="pl", done=0, right=0;
+    list.innerHTML=""; score.textContent="";
+    Q.forEach(function(q,i){
+      var d=document.createElement("div"); d.className="q";
+      d.innerHTML='<p class="say"></p><div class="pick"><button type="button" aria-pressed="false"></button><button type="button" aria-pressed="false"></button></div><div class="ans"><b></b><span></span></div>';
+      d.querySelector(".say").textContent=(i+1)+". "+(pl?q.pl:q.s);
+      var bs=d.querySelectorAll("button"); bs[0].textContent=tr("True"); bs[1].textContent=tr("False");
+      function pick(v,btn){
+        if(d.classList.contains("done")) return;
+        btn.setAttribute("aria-pressed","true");
+        var ok=(v===q.a); d.classList.add("done", ok?"right":"wrong");
+        d.querySelector(".ans b").textContent = pl
+          ? (ok?"Zgadza się. ":"Wiele osób tak myśli. ")+(q.a?"To prawda.":"To nieprawda.")
+          : (ok?"That's right. ":"Lots of people think that. ")+"This is "+(q.a?"true.":"false.");
+        d.querySelector(".ans span").textContent = pl?q.plwhy:q.why;
+        done++; if(ok) right++;
+        if(done===Q.length){
+          score.textContent = pl
+            ? "Twój wynik: "+right+" z "+Q.length+". "+(right>=5?"Dobrze znasz swoje plecy.":"Teraz wiesz więcej niż większość ludzi.")
+            : "You got "+right+" out of "+Q.length+". "+(right>=5?"You know your back well.":"Now you know more than most people.");
+        }
+      }
+      bs[0].addEventListener("click",function(){pick(true,bs[0]);});
+      bs[1].addEventListener("click",function(){pick(false,bs[1]);});
+      list.appendChild(d);
+    });
+  }
 
   /* ---------- plan ---------- */
-  var KEY="kcm-plan-v1", days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  var KEY="kcm-plan-v1", days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], daysPl=["Pon","Wt","Śr","Czw","Pt","Sob","Niedz"];
+  var WHEN_PL={"before work":"przed pracą","on my break":"w czasie przerwy","after work":"po pracy","after the school run":"po odprowadzeniu dzieci do szkoły","after tea":"po kolacji"};
+  var WHO_PL={"":""," with a friend":" z kimś znajomym"," with my family":" z rodziną"," with the dog":" z psem"};
   var st={mins:"10",when:"after work",who:"",done:[]};
   try{ var sv=JSON.parse(localStorage.getItem(KEY)); if(sv && sv.done) st=sv; }catch(e){}
   function save(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
@@ -383,22 +475,33 @@ footer a{color:#fff}
     form.querySelectorAll('input[name="'+n+'"]').forEach(function(r){ if(r.value===st[n]) r.checked=true; });
   });
   function show(){
-    mine.textContent="I will walk for "+st.mins+" minutes "+st.when+st.who+".";
     var n=st.done.length;
-    wmsg.textContent = n===0 ? "No walks ticked yet this week." : (n+" walk"+(n>1?"s":"")+" this week. "+(n>=3?"Brilliant. That is how backs get stronger.":"Good start. Every walk counts."));
+    if(lang==="pl"){
+      mine.textContent="Będę spacerować"+(WHO_PL[st.who]||"")+" przez "+st.mins+" minut "+(WHEN_PL[st.when]||"")+".";
+      var w = n===1 ? "spacer" : (n>=2 && n<=4 ? "spacery" : "spacerów");
+      wmsg.textContent = n===0 ? "W tym tygodniu nie zaznaczono jeszcze żadnego spaceru." : (n+" "+w+" w tym tygodniu. "+(n>=3?"Świetnie. Tak właśnie wzmacnia się plecy.":"Dobry początek. Każdy spacer się liczy."));
+    } else {
+      mine.textContent="I will walk for "+st.mins+" minutes "+st.when+st.who+".";
+      wmsg.textContent = n===0 ? "No walks ticked yet this week." : (n+" walk"+(n>1?"s":"")+" this week. "+(n>=3?"Brilliant. That is how backs get stronger.":"Good start. Every walk counts."));
+    }
   }
-  days.forEach(function(dn){
-    var b=document.createElement("button"); b.type="button"; b.textContent=dn;
-    b.setAttribute("aria-pressed", st.done.indexOf(dn)>-1 ? "true":"false");
-    b.addEventListener("click",function(){
-      var i=st.done.indexOf(dn); if(i>-1) st.done.splice(i,1); else st.done.push(dn);
-      b.setAttribute("aria-pressed", i>-1 ? "false":"true"); save(); show();
+  function renderWeek(){
+    week.innerHTML="";
+    days.forEach(function(dn,k){
+      var b=document.createElement("button"); b.type="button"; b.textContent = lang==="pl" ? daysPl[k] : dn;
+      b.setAttribute("aria-pressed", st.done.indexOf(dn)>-1 ? "true":"false");
+      b.addEventListener("click",function(){
+        var i=st.done.indexOf(dn); if(i>-1) st.done.splice(i,1); else st.done.push(dn);
+        b.setAttribute("aria-pressed", i>-1 ? "false":"true"); save(); show();
+      });
+      week.appendChild(b);
     });
-    week.appendChild(b);
-  });
+  }
   form.addEventListener("change",function(e){ if(e.target.name){ st[e.target.name]=e.target.value; save(); show(); } });
   form.addEventListener("submit",function(e){ e.preventDefault(); });
-  show();
+
+  /* open straight in a language with a link ending #pl, #pa or #ro */
+  setLang((location.hash||"").replace("#",""));
 })();
 </script>
 </body>
